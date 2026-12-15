@@ -296,7 +296,7 @@ See the end of notebook 07.
 ### Next
 
 **A hosted explainer.** `SHOWCASE.md` is the write-up of notebooks 01 to 04; the sibling repo
-[rlvr-codegen](https://github.com/Michiel-DK/rlvr-codegen) hosts the same kind of page on GitHub
+[rlvr-lab](https://github.com/Michiel-DK/rlvr-lab) hosts the same kind of page on GitHub
 Pages (`testing-the-tests.html`) and links it from its README. Do the same here from `SHOWCASE.md`
 plus the GLiClass rows. It is the page the roger3000 site will link as its third
 proof tile ("we test retrieval methods before we sell them; here is what did nothing").
