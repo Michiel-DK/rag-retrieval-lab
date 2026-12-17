@@ -96,6 +96,9 @@ nDCG@10, p = 0.95); on the 96 queries of five or more words it loses by 0.104. T
 split was run afterwards, so it is exploratory. RRF hands back roughly the stronger
 parent, a null on all three metrics.
 
+Both verdicts are with an untuned BM25 (library defaults, no stemming). The README's note on
+RRF says what a tuned one changed on two other corpora.
+
 A secondary measurement made the fusion-depth choice empirical rather than
 conventional.
 
