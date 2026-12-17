@@ -35,6 +35,9 @@ SYSTEMS = [
     ("rerank_gliclass_v4", "GLiClass v4\nrerank"),
     ("rerank_zerank", "zerank-1-small\nrerank"),
     ("rerank_llm", "LLM-judge\nrerank"),
+    # runs after the notebooks (`ragexp run`, November 2026): they change the first stage, not the order of a pool
+    ("query-rewrite-hyde", "HyDE\n(dense, Nov)"),
+    ("uibk-first-stage", "UIBK-Emb-v1\n(first stage, Nov)"),
 ]
 
 OUT = ROOT / "docs" / "img" / "ndcg10-by-method.png"
@@ -59,21 +62,21 @@ def main() -> None:
             delta, dci, p = paired_bootstrap(dense_vec, vec)
         rows.append((name, mean, ci, delta, dci, p, summ["recall@10"], summ["recall@50"]))
 
-    print(f"{'system':14s} {'nDCG@10':>8s} {'95% CI (mean)':>18s} {'d vs dense':>11s} "
+    print(f"{'system':20s} {'nDCG@10':>8s} {'95% CI (mean)':>18s} {'d vs dense':>11s} "
           f"{'95% CI (paired)':>20s} {'p':>6s} {'r@10':>7s} {'r@50':>7s}")
     for name, mean, ci, delta, dci, p, r10, r50 in rows:
-        print(f"{name:14s} {mean:8.4f} [{ci[0]:.4f}, {ci[1]:.4f}] {delta:+11.4f} "
+        print(f"{name:20s} {mean:8.4f} [{ci[0]:.4f}, {ci[1]:.4f}] {delta:+11.4f} "
               f"[{dci[0]:+.4f}, {dci[1]:+.4f}] {p:6.3f} {r10:7.4f} {r50:7.4f}")
 
     # ── chart ──────────────────────────────────────────────────────────────
     bg, fg, grid = "#f4f5f7", "#1f2937", "#d1d5db"
-    bar = ["#5b6b7f", "#8a97a6", "#8a97a6", "#8a97a6", "#8a97a6", "#3f5f7f", "#2f4a63"]
+    bar = ["#5b6b7f", "#8a97a6", "#8a97a6", "#8a97a6", "#8a97a6", "#3f5f7f", "#2f4a63", "#3f5f7f", "#3f5f7f"]
     labels = [lab for _, lab in SYSTEMS]
     means = [r[1] for r in rows]
     lo = [r[1] - r[2][0] for r in rows]
     hi = [r[2][1] - r[1] for r in rows]
 
-    fig, ax = plt.subplots(figsize=(9.5, 4.2), dpi=130)
+    fig, ax = plt.subplots(figsize=(11.5, 4.2), dpi=130)
     fig.patch.set_facecolor(bg)
     ax.set_facecolor(bg)
     x = range(len(rows))
